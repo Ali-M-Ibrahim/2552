@@ -12,7 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->alias([
+            'filter' => \App\Http\Middleware\CheckKey::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
